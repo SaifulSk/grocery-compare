@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grocery Price Comparison</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      color: #333;
+    }
+
+    .app {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #667eea;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .section-title {
+      margin: 15px 0 10px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9f9f9;
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card span {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .card a {
+      text-decoration: none;
+      background: #667eea;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #999;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <h1>🛒 Grocery Comparison</h1>
+
+  <div class="search-box">
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Search (e.g. mustard oil)"
+      oninput="clearResults()"
+      onkeypress="handleEnter(event)"
+    >
+    <button onclick="generateLinks()">Go</button>
+  </div>
+
+  <div id="results"></div>
+</div>
+
+<script>
+  function clearResults() {
+    document.getElementById("results").innerHTML = "";
+  }
+
+  function handleEnter(e) {
+    if (e.key === "Enter") generateLinks();
+  }
+
+  function generateLinks() {
+    const query = document.getElementById("searchInput").value.trim();
+    if (!query) return;
+
+    const encoded = encodeURIComponent(query);
+
+    const general = [
+      { name: "Amazon", url: `https://www.amazon.in/s?k=${encoded}` },
+      { name: "Flipkart", url: `https://www.flipkart.com/search?q=${encoded}` }
+    ];
+
+    const grocery = [
+      { name: "Amazon Fresh", url: `https://www.amazon.in/tez/browse/search?qcbrand=ctnow&searchKeyword=${encoded}` },
+      { name: "Flipkart Grocery", url: `https://www.flipkart.com/search?q=${encoded}&marketplace=GROCERY` },
+      { name: "JioMart", url: `https://www.jiomart.com/search/${encoded}` },
+      { name: "BigBasket", url: `https://www.bigbasket.com/ps/?q=${encoded}` },
+      { name: "Vishal Mega Mart", url: `https://www.vishalmegamart.com/en-in/search?q=${encoded}` }
+    ];
+
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+
+    container.innerHTML += `<div class="section-title">General</div>`;
+    general.forEach(item => {
+      container.innerHTML += card(item);
+    });
+
+    container.innerHTML += `<div class="section-title">Grocery</div>`;
+    grocery.forEach(item => {
+      container.innerHTML += card(item);
+    });
+  }
+
+  function card(item) {
+    return `
+      <div class="card">
+        <span>${item.name}</span>
+        <a href="${item.url}" target="_blank">Open</a>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
